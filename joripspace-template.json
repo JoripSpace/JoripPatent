@@ -1,10 +1,11 @@
 {
   "schema_version": 1,
+  "template_id": "template_2e1b56e963b927735d4cbc8f",
   "slug": "jorip-patent",
-  "name": "조립특허",
+  "name": "특허사무소 Jorip",
   "version": "1.0.0",
-  "description": "특허사무소 홈페이지 템플릿입니다. 우산 도면의 번호를 누르면 특허, 실용신안, 디자인, 상표가 각각 무엇을 지키는지 보여 주고, 출원 상담을 접수합니다.",
-  "category": "general",
+  "description": "특허사무소를 위한 홈페이지 템플릿입니다. 우산 도면의 번호를 누르면 특허, 실용신안, 디자인, 상표가 각각 무엇을 지키는지 보여 주고 출원 상담 신청을 받으세요.",
+  "category": "business",
   "source_root": ".",
   "default_ref": "main",
   "manifest_path": "joripspace-template.json"
