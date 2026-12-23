@@ -89,3 +89,5 @@ footer{padding:26px var(--side) 44px;font-size:15px;background:var(--pale)}
 #form button{min-height:60px;padding:0 36px;border:0;background:var(--ink);color:#fff;font:600 18px "IBM Plex Sans KR",sans-serif;cursor:pointer}
 #form button:hover:enabled{background:#3a2b66}
 #result{font-weight:600}
+aside{padding:8px 20px;background:var(--ink);color:#fff;font-size:15px;text-align:center}
+aside a{color:inherit;font-weight:700}
