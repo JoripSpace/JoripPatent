@@ -4,6 +4,7 @@ import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.j
 import {createUmbrella,profile} from './umbrella.js'
 import {createRain} from './rain.js'
 
+const MAX_PIXELS=1.7e6
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
 const SEGMENT=.9 // 장면 하나를 넘기는 스크롤 거리(화면 높이 기준)
 const KEYS=['open','burst','split','glass','line','yaw','tilt','dist','look','tag','rain','side','grid']
@@ -39,7 +40,7 @@ async function start(){
  const phone=innerWidth<821,wet=createRain(phone?1000:2400)
  scene.add(wet.rain,wet.fling);swing.add(wet.splash)
 
- let size={w:1,h:1},ratio=Math.min(devicePixelRatio,2),seen=true,last=0,clock=0,born=0,stop=-1,halted=false
+ let size={w:1,h:1},detail=1,ratio=1,seen=true,last=0,clock=0,born=0,stop=-1,halted=false
  let state={...STOPS[0]},turn=0,spin=.12,nod=0,nodGoal=0,drag=null,frames=[],drip=0,wipe=0
  const target=new THREE.Vector3(),spot=new THREE.Vector3(),tagAt=new THREE.Vector3()
  const marks=$$('#marks button'),leads=$$('#marks path')
@@ -47,6 +48,8 @@ async function start(){
 
  function measure(){
   size={w:stage.clientWidth,h:stage.clientHeight}
+  // 큰 화면에서도 그리는 점의 수를 묶어 내장그래픽에서 끊기지 않게 한다.
+  ratio=Math.min(devicePixelRatio,2,Math.sqrt(MAX_PIXELS/(size.w*size.h)))*detail
   renderer.setPixelRatio(ratio)
   renderer.setSize(size.w,size.h,false)
   camera.aspect=size.w/size.h
@@ -162,9 +165,9 @@ async function start(){
   if(!frames)return
   frames.push(step)
   if(frames.length<70)return
-  const mean=frames.slice(20).reduce((a,b)=>a+b,0)/(frames.length-20)
-  if(mean<.03){frames=null;return}
-  if(ratio>1){ratio=1;measure();frames=[];return}
+  const usual=frames.slice(20).sort((a,b)=>a-b)[(frames.length-20)>>1]
+  if(usual<.024){frames=null;return}
+  if(detail===1){detail=.7;measure();frames=[];return}
   wet.rain.geometry.setDrawRange(0,wet.rain.geometry.attributes.position.count>>1)
   frames=null
  }
