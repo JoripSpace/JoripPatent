@@ -1,4 +1,4 @@
-// 특허사무소 첫 화면: 스크롤로 우산을 분해하고, 끌어서 돌린다. 문구와 비용은 app.js가 게시판 글로 채운다.
+// 특허사무소 메인 화면: 스크롤로 우산을 분해하고, 끌어서 돌린다. 문구와 비용은 app.js가 게시판 글로 채운다.
 import * as THREE from 'three'
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js'
 import {createUmbrella,profile} from './umbrella.js'
