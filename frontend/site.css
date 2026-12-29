@@ -70,12 +70,12 @@ h1{font-size:clamp(40px,5.2vw,72px);line-height:1.16}
 .live .blueprint-box,.live .code-line,.live .hint{display:none}
 .live .hero-left{position:absolute;z-index:3;left:var(--side);top:50%;width:min(43%,560px);translate:0 -50%;pointer-events:none}
 .live h1,.live .turn,.live .claim{transition:opacity .45s,translate .6s cubic-bezier(.2,.7,.2,1)}
-.live h1{font-size:clamp(44px,5.6vw,92px)}
+.live h1{font-size:clamp(42px,4.9vw,80px)}
 .live .turn{display:block;margin-top:24px;color:#cbd5e1}
 .live .claim{position:absolute;left:0;right:0;top:50%;margin:0;translate:0 -50%}
 .live .claim-box{min-height:0;padding:0;border:0;background:none}
 .live .claim-box .fig-code{font-size:clamp(20px,1.6vw,28px);margin-bottom:14px}
-.live .claim-box .right{font-size:clamp(48px,6vw,100px);line-height:1.1;letter-spacing:-.05em}
+.live .claim-box .right{font-size:clamp(42px,4.5vw,74px);line-height:1.1;letter-spacing:-.05em}
 .live .claim-box .what{font-size:clamp(19px,1.6vw,26px);margin-top:10px}
 .live .claim-box .why{font-size:17px;margin-top:18px;max-width:28em}
 .live .claim-box dl{max-width:28em;margin-top:22px}
@@ -95,7 +95,7 @@ h1{font-size:clamp(40px,5.2vw,72px);line-height:1.16}
 .rail button:hover,.pause:hover{color:#fff}
 .rail :focus-visible{outline-offset:-3px}
 
-section{padding:clamp(72px,8vw,116px) var(--side) 0}
+section{padding:clamp(64px,6.7vw,108px) var(--side) 0}
 .sec-bar{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 
 /* 권리별 통합 스펙 시트 */
